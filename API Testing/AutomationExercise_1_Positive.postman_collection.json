@@ -1,0 +1,767 @@
+{
+  "info": {
+    "_postman_id": "f0971ba6-f2f2-4b43-aa55-418326e27392",
+    "name": "Automation Exercise API - Positive",
+    "description": "Happy path. TC-006 to TC-011 form one flow (register, login, read, update, read, delete): run the collection in order with the Runner. Docs: https://automationexercise.com/api_list\n\nVariable baseUrl defaults to https://automationexercise.com.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Account flow and catalogue",
+      "item": [
+        {
+          "name": "TC-001 | GET /api/productsList - Get all products (API 1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-001 | GET /api/productsList | Get all products (API 1)",
+                  "const TC = \"TC-001\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "pm.test(`${TC}: body is a JSON object`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); });",
+                  "pm.test(`${TC}: products is a non-empty array`, () => { pm.expect(json && json.products).to.be.an('array').that.is.not.empty; });",
+                  "pm.test(`${TC}: every item in products has id,name,price,brand,category`, () => { pm.expect(json && json.products).to.be.an('array');",
+                  "  json.products.forEach(x => pm.expect(x).to.include.all.keys(\"id\", \"name\", \"price\", \"brand\", \"category\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productsList"
+              ]
+            },
+            "description": "Get all products (API 1)\n\nExpected: HTTP status 200 and body responseCode 200; products is a non-empty array; each product has id, name, price, brand, category\nBasis: Documented"
+          }
+        },
+        {
+          "name": "TC-002 | GET /api/brandsList - Get all brands (API 3)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-002 | GET /api/brandsList | Get all brands (API 3)",
+                  "const TC = \"TC-002\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "pm.test(`${TC}: body is a JSON object`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); });",
+                  "pm.test(`${TC}: brands is a non-empty array`, () => { pm.expect(json && json.brands).to.be.an('array').that.is.not.empty; });",
+                  "pm.test(`${TC}: every item in brands has id,brand`, () => { pm.expect(json && json.brands).to.be.an('array');",
+                  "  json.brands.forEach(x => pm.expect(x).to.include.all.keys(\"id\", \"brand\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "brandsList"
+              ]
+            },
+            "description": "Get all brands (API 3)\n\nExpected: HTTP status 200 and body responseCode 200; brands is a non-empty array; each brand has id and brand\nBasis: Documented"
+          }
+        },
+        {
+          "name": "TC-003 | POST /api/searchProduct - Search products with search_product=\"top\" (API 5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-003 | POST /api/searchProduct | Search products with search_product=\"top\" (API 5)",
+                  "const TC = \"TC-003\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "pm.test(`${TC}: body is a JSON object`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); });",
+                  "pm.test(`${TC}: products is a non-empty array`, () => { pm.expect(json && json.products).to.be.an('array').that.is.not.empty; });",
+                  "pm.test(`${TC}: every item in products has id,name`, () => { pm.expect(json && json.products).to.be.an('array');",
+                  "  json.products.forEach(x => pm.expect(x).to.include.all.keys(\"id\", \"name\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "description": "Search products with search_product=\"top\" (API 5)\n\nExpected: HTTP status 200 and body responseCode 200; products is a non-empty array of matching products\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "top",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-004 | POST /api/searchProduct - Search products with search_product=\"tshirt\" (API 5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-004 | POST /api/searchProduct | Search products with search_product=\"tshirt\" (API 5)",
+                  "const TC = \"TC-004\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "pm.test(`${TC}: body is a JSON object`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); });",
+                  "pm.test(`${TC}: products is a non-empty array`, () => { pm.expect(json && json.products).to.be.an('array').that.is.not.empty; });",
+                  "pm.test(`${TC}: every item in products has id,name`, () => { pm.expect(json && json.products).to.be.an('array');",
+                  "  json.products.forEach(x => pm.expect(x).to.include.all.keys(\"id\", \"name\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "description": "Search products with search_product=\"tshirt\" (API 5)\n\nExpected: HTTP status 200 and body responseCode 200; products is a non-empty array of matching products\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "tshirt",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-005 | POST /api/searchProduct - Search products with search_product=\"jean\" (API 5)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-005 | POST /api/searchProduct | Search products with search_product=\"jean\" (API 5)",
+                  "const TC = \"TC-005\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "pm.test(`${TC}: body is a JSON object`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); });",
+                  "pm.test(`${TC}: products is a non-empty array`, () => { pm.expect(json && json.products).to.be.an('array').that.is.not.empty; });",
+                  "pm.test(`${TC}: every item in products has id,name`, () => { pm.expect(json && json.products).to.be.an('array');",
+                  "  json.products.forEach(x => pm.expect(x).to.include.all.keys(\"id\", \"name\")); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "description": "Search products with search_product=\"jean\" (API 5)\n\nExpected: HTTP status 200 and body responseCode 200; products is a non-empty array of matching products\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "search_product",
+                  "value": "jean",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-006 | POST /api/createAccount - Register a new account with all parameters (API 11)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Unique throw-away account used by the whole positive flow (TC-006 .. TC-011)",
+                  "const stamp = Date.now() + '' + Math.floor(Math.random() * 1000);",
+                  "pm.collectionVariables.set('email', `qa.${stamp}@example.com`);",
+                  "pm.collectionVariables.set('password', 'Test@12345');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-006 | POST /api/createAccount | Register a new account with all parameters (API 11)",
+                  "const TC = \"TC-006\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 201`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([201]); });",
+                  "pm.test(`${TC}: HTTP status is 201`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([201]); });",
+                  "pm.test(`${TC}: message is User created!`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"User created!\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ]
+            },
+            "description": "Register a new account with all parameters (API 11)\n\nExpected: HTTP status 201 and body responseCode 201 with message \"User created!\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "QA Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "January",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Test Co",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "1 Test Street",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Suite 2",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Canada",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "12345",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Test State",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Test City",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "0123456789",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-007 | POST /api/verifyLogin - Verify login with the account just created (API 7)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-007 | POST /api/verifyLogin | Verify login with the account just created (API 7)",
+                  "const TC = \"TC-007\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: message is User exists!`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"User exists!\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "Verify login with the account just created (API 7)\n\nExpected: HTTP status 200 and body responseCode 200 with message \"User exists!\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-008 | GET /api/getUserDetailByEmail - Get the account details by email (API 14)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-008 | GET /api/getUserDetailByEmail?email={{email}} | Get the account details by email (API 14)",
+                  "const TC = \"TC-008\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "pm.test(`${TC}: body is a JSON object`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); });",
+                  "pm.test(`${TC}: user.email equals the registered value`, () => { pm.expect(json && json.user, 'no user object').to.be.an('object'); pm.expect(json.user[\"email\"]).to.equal(pm.variables.get(\"email\")); });",
+                  "pm.test(`${TC}: user.name is QA Tester`, () => { pm.expect(json && json.user, 'no user object').to.be.an('object'); pm.expect(json.user[\"name\"]).to.equal(\"QA Tester\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/getUserDetailByEmail?email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            },
+            "description": "Get the account details by email (API 14)\n\nExpected: HTTP status 200 and body responseCode 200; user object with the same email and name that were registered\nBasis: Documented"
+          }
+        },
+        {
+          "name": "TC-009 | PUT /api/updateAccount - Update the account name and city (API 13)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-009 | PUT /api/updateAccount | Update the account name and city (API 13)",
+                  "const TC = \"TC-009\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: message is User updated!`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"User updated!\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/updateAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "updateAccount"
+              ]
+            },
+            "description": "Update the account name and city (API 13)\n\nExpected: HTTP status 200 and body responseCode 200 with message \"User updated!\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "QA Tester Updated",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "January",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Test Co",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "1 Test Street",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Suite 2",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Canada",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "12345",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Test State",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Updated City",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "0123456789",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-010 | GET /api/getUserDetailByEmail - Get the account again: the update is stored",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-010 | GET /api/getUserDetailByEmail?email={{email}} | Get the account again: the update is stored",
+                  "const TC = \"TC-010\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "pm.test(`${TC}: body is a JSON object`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); });",
+                  "pm.test(`${TC}: user.name is QA Tester Updated`, () => { pm.expect(json && json.user, 'no user object').to.be.an('object'); pm.expect(json.user[\"name\"]).to.equal(\"QA Tester Updated\"); });",
+                  "pm.test(`${TC}: user.city is Updated City`, () => { pm.expect(json && json.user, 'no user object').to.be.an('object'); pm.expect(json.user[\"city\"]).to.equal(\"Updated City\"); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/getUserDetailByEmail?email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            },
+            "description": "Get the account again: the update is stored\n\nExpected: HTTP status 200 and body responseCode 200; user.name = \"QA Tester Updated\" and user.city = \"Updated City\"\nBasis: Documented"
+          }
+        },
+        {
+          "name": "TC-011 | DELETE /api/deleteAccount - Delete the account (API 12)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-011 | DELETE /api/deleteAccount | Delete the account (API 12)",
+                  "const TC = \"TC-011\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 200`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: HTTP status is 200`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([200]); });",
+                  "pm.test(`${TC}: message is Account deleted!`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"Account deleted!\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/deleteAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "deleteAccount"
+              ]
+            },
+            "description": "Delete the account (API 12)\n\nExpected: HTTP status 200 and body responseCode 200 with message \"Account deleted!\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{email}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{password}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-012 | GET /api/getUserDetailByEmail - Get the deleted account: it is gone",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-012 | GET /api/getUserDetailByEmail?email={{email}} | Get the deleted account: it is gone",
+                  "const TC = \"TC-012\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 404`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: HTTP status is 404`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: message is Account not found with this email, try another email!`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"Account not found with this email, try another email!\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/getUserDetailByEmail?email={{email}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "{{email}}"
+                }
+              ]
+            },
+            "description": "Get the deleted account: it is gone\n\nExpected: HTTP status 404 and body responseCode 404 with message \"Account not found with this email, try another email!\"\nBasis: Verified live, not in docs list"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://automationexercise.com",
+      "type": "string"
+    }
+  ]
+}

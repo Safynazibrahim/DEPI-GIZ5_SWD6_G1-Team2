@@ -1,0 +1,1236 @@
+{
+  "info": {
+    "_postman_id": "9e19eca3-2d1e-4707-a73c-9b9e2448ccd7",
+    "name": "Automation Exercise API - Negative",
+    "description": "Wrong methods, missing parameters, invalid credentials and rejected input. Tests that need an account create and delete their own. Docs: https://automationexercise.com/api_list\n\nVariable baseUrl defaults to https://automationexercise.com.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "TC-013 | POST /api/productsList - POST to the products list (API 2)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-013 | POST /api/productsList | POST to the products list (API 2)",
+                  "const TC = \"TC-013\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 405`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: HTTP status is 405`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: message is This request method is not supported.`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"This request method is not supported.\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productsList"
+              ]
+            },
+            "description": "POST to the products list (API 2)\n\nExpected: HTTP status 405 and body responseCode 405 with message \"This request method is not supported.\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            }
+          }
+        },
+        {
+          "name": "TC-014 | DELETE /api/productsList - DELETE on the products list",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-014 | DELETE /api/productsList | DELETE on the products list",
+                  "const TC = \"TC-014\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 405`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: HTTP status is 405`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: message is This request method is not supported.`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"This request method is not supported.\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/productsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "productsList"
+              ]
+            },
+            "description": "DELETE on the products list\n\nExpected: HTTP status 405 and body responseCode 405 with message \"This request method is not supported.\"\nBasis: Best practice"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Brands",
+      "item": [
+        {
+          "name": "TC-015 | PUT /api/brandsList - PUT to the brands list (API 4)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-015 | PUT /api/brandsList | PUT to the brands list (API 4)",
+                  "const TC = \"TC-015\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 405`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: HTTP status is 405`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: message is This request method is not supported.`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"This request method is not supported.\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/brandsList",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "brandsList"
+              ]
+            },
+            "description": "PUT to the brands list (API 4)\n\nExpected: HTTP status 405 and body responseCode 405 with message \"This request method is not supported.\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "item": [
+        {
+          "name": "TC-016 | GET /api/searchProduct - GET on the search endpoint (wrong method)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-016 | GET /api/searchProduct | GET on the search endpoint (wrong method)",
+                  "const TC = \"TC-016\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 405`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: HTTP status is 405`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: message is This request method is not supported.`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"This request method is not supported.\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "description": "GET on the search endpoint (wrong method)\n\nExpected: HTTP status 405 and body responseCode 405 with message \"This request method is not supported.\"\nBasis: Verified live, not in docs list"
+          }
+        },
+        {
+          "name": "TC-017 | POST /api/searchProduct - Search without the search_product parameter (API 6)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-017 | POST /api/searchProduct | Search without the search_product parameter (API 6)",
+                  "const TC = \"TC-017\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 400`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: HTTP status is 400`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: message is Bad request, search_product parameter is missing in POST request.`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"Bad request, search_product parameter is missing in POST request.\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/searchProduct",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "searchProduct"
+              ]
+            },
+            "description": "Search without the search_product parameter (API 6)\n\nExpected: HTTP status 400 and body responseCode 400 with message \"Bad request, search_product parameter is missing in POST request.\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Login",
+      "item": [
+        {
+          "name": "TC-018 | POST /api/verifyLogin - Verify login without the email parameter (API 8)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-018 | POST /api/verifyLogin | Verify login without the email parameter (API 8)",
+                  "const TC = \"TC-018\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 400`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: HTTP status is 400`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: message is Bad request, email or password parameter is missing in POST request.`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"Bad request, email or password parameter is missing in POST request.\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "Verify login without the email parameter (API 8)\n\nExpected: HTTP status 400 and body responseCode 400 with message \"Bad request, email or password parameter is missing in POST request.\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "password",
+                  "value": "Test@12345",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-019 | POST /api/verifyLogin - Verify login without the password parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-019 | POST /api/verifyLogin | Verify login without the password parameter",
+                  "const TC = \"TC-019\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 400`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: HTTP status is 400`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "Verify login without the password parameter\n\nExpected: HTTP status 400 and body responseCode 400; parameter-missing message\nBasis: Best practice",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "qa.nobody@example.com",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-020 | POST /api/verifyLogin - Verify login with an empty body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-020 | POST /api/verifyLogin | Verify login with an empty body",
+                  "const TC = \"TC-020\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 400`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: HTTP status is 400`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "Verify login with an empty body\n\nExpected: HTTP status 400 and body responseCode 400; parameter-missing message\nBasis: Best practice",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": []
+            }
+          }
+        },
+        {
+          "name": "TC-021 | DELETE /api/verifyLogin - DELETE on the verify-login endpoint (API 9)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-021 | DELETE /api/verifyLogin | DELETE on the verify-login endpoint (API 9)",
+                  "const TC = \"TC-021\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 405`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: HTTP status is 405`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([405]); });",
+                  "pm.test(`${TC}: message is This request method is not supported.`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"This request method is not supported.\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "DELETE on the verify-login endpoint (API 9)\n\nExpected: HTTP status 405 and body responseCode 405 with message \"This request method is not supported.\"\nBasis: Documented"
+          }
+        },
+        {
+          "name": "TC-022 | POST /api/verifyLogin - Verify login with invalid details (API 10)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-022 | POST /api/verifyLogin | Verify login with invalid details (API 10)",
+                  "const TC = \"TC-022\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 404`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: HTTP status is 404`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: message is User not found!`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"User not found!\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "Verify login with invalid details (API 10)\n\nExpected: HTTP status 404 and body responseCode 404 with message \"User not found!\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "qa.nobody@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Wrong@12345",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-023 | POST /api/verifyLogin - Verify login with a valid email and a wrong password",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Unique throw-away data for this test",
+                  "const stamp = Date.now() + '' + Math.floor(Math.random() * 1000);",
+                  "const email = `qa.${stamp}@example.com`;",
+                  "pm.variables.set('acctEmail', email);",
+                  "pm.variables.set('acctEmailUpper', email.toUpperCase());",
+                  "pm.variables.set('acctPassword', 'Test@12345');",
+                  "// Setup: register the account this test needs",
+                  "pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/createAccount'), method: 'POST', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: \"name\", value: \"QA Tester\"}, {key: 'email', value: email}, {key: 'password', value: \"Test@12345\"}, {key: \"title\", value: \"Mr\"}, {key: \"birth_date\", value: \"1\"}, {key: \"birth_month\", value: \"January\"}, {key: \"birth_year\", value: \"1995\"}, {key: \"firstname\", value: \"QA\"}, {key: \"lastname\", value: \"Tester\"}, {key: \"company\", value: \"Test Co\"}, {key: \"address1\", value: \"1 Test Street\"}, {key: \"address2\", value: \"Suite 2\"}, {key: \"country\", value: \"Canada\"}, {key: \"zipcode\", value: \"12345\"}, {key: \"state\", value: \"Test State\"}, {key: \"city\", value: \"Test City\"}, {key: \"mobile_number\", value: \"0123456789\"}] } }, () => {});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-023 | POST /api/verifyLogin | Verify login with a valid email and a wrong password",
+                  "const TC = \"TC-023\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 404`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: HTTP status is 404`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: message is User not found!`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"User not found!\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "",
+                  "// cleanup: remove the throw-away account (not part of the checks)",
+                  "pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/deleteAccount'), method: 'DELETE', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: 'email', value: pm.variables.get(\"acctEmail\")}, {key: 'password', value: pm.variables.get('acctPassword')}] } }, () => {});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/verifyLogin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "verifyLogin"
+              ]
+            },
+            "description": "Verify login with a valid email and a wrong password\n\nExpected: HTTP status 404 and body responseCode 404 with message \"User not found!\"\nBasis: Documented",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{acctEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Wrong@12345",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Account",
+      "item": [
+        {
+          "name": "TC-024 | GET /api/getUserDetailByEmail - Get account details without the email parameter",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-024 | GET /api/getUserDetailByEmail | Get account details without the email parameter",
+                  "const TC = \"TC-024\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 400`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: HTTP status is 400`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: message is Bad request, email parameter is missing in GET request.`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"Bad request, email parameter is missing in GET request.\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/getUserDetailByEmail",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ]
+            },
+            "description": "Get account details without the email parameter\n\nExpected: HTTP status 400 and body responseCode 400 with message \"Bad request, email parameter is missing in GET request.\"\nBasis: Verified live, not in docs list"
+          }
+        },
+        {
+          "name": "TC-025 | GET /api/getUserDetailByEmail - Get account details for an email that is not registered",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-025 | GET /api/getUserDetailByEmail?email=qa.nobody@example.com | Get account details for an email that is not registered",
+                  "const TC = \"TC-025\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 404`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: HTTP status is 404`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: message is Account not found with this email, try another email!`, () => { pm.expect(json && json.message, 'actual message').to.equal(\"Account not found with this email, try another email!\"); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/getUserDetailByEmail?email=qa.nobody@example.com",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "getUserDetailByEmail"
+              ],
+              "query": [
+                {
+                  "key": "email",
+                  "value": "qa.nobody@example.com"
+                }
+              ]
+            },
+            "description": "Get account details for an email that is not registered\n\nExpected: HTTP status 404 and body responseCode 404 with message \"Account not found with this email, try another email!\"\nBasis: Verified live, not in docs list"
+          }
+        },
+        {
+          "name": "TC-026 | DELETE /api/deleteAccount - Delete an account that does not exist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-026 | DELETE /api/deleteAccount | Delete an account that does not exist",
+                  "const TC = \"TC-026\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 404`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: HTTP status is 404`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/deleteAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "deleteAccount"
+              ]
+            },
+            "description": "Delete an account that does not exist\n\nExpected: HTTP status 404 and body responseCode 404; account-not-found message\nBasis: Best practice",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "qa.nobody@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Wrong@12345",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-027 | DELETE /api/deleteAccount - Delete an existing account with a wrong password",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Unique throw-away data for this test",
+                  "const stamp = Date.now() + '' + Math.floor(Math.random() * 1000);",
+                  "const email = `qa.${stamp}@example.com`;",
+                  "pm.variables.set('acctEmail', email);",
+                  "pm.variables.set('acctEmailUpper', email.toUpperCase());",
+                  "pm.variables.set('acctPassword', 'Test@12345');",
+                  "// Setup: register the account this test needs",
+                  "pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/createAccount'), method: 'POST', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: \"name\", value: \"QA Tester\"}, {key: 'email', value: email}, {key: 'password', value: \"Test@12345\"}, {key: \"title\", value: \"Mr\"}, {key: \"birth_date\", value: \"1\"}, {key: \"birth_month\", value: \"January\"}, {key: \"birth_year\", value: \"1995\"}, {key: \"firstname\", value: \"QA\"}, {key: \"lastname\", value: \"Tester\"}, {key: \"company\", value: \"Test Co\"}, {key: \"address1\", value: \"1 Test Street\"}, {key: \"address2\", value: \"Suite 2\"}, {key: \"country\", value: \"Canada\"}, {key: \"zipcode\", value: \"12345\"}, {key: \"state\", value: \"Test State\"}, {key: \"city\", value: \"Test City\"}, {key: \"mobile_number\", value: \"0123456789\"}] } }, () => {});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-027 | DELETE /api/deleteAccount | Delete an existing account with a wrong password",
+                  "const TC = \"TC-027\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 404`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: HTTP status is 404`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "pm.test(`${TC}: the account still exists (right password still logs in)`, (done) => {",
+                  "  pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/verifyLogin'), method: 'POST', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: 'email', value: pm.variables.get('acctEmail')}, {key: 'password', value: pm.variables.get('acctPassword')}] } }, (err, r2) => {",
+                  "    try { pm.expect(err).to.be.null; pm.expect(JSON.parse(r2.text()).responseCode, 'login after the failed delete').to.equal(200); pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/deleteAccount'), method: 'DELETE', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: 'email', value: pm.variables.get(\"acctEmail\")}, {key: 'password', value: pm.variables.get('acctPassword')}] } }, () => {}); done(); } catch (e) { pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/deleteAccount'), method: 'DELETE', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: 'email', value: pm.variables.get(\"acctEmail\")}, {key: 'password', value: pm.variables.get('acctPassword')}] } }, () => {}); done(e); }",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/deleteAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "deleteAccount"
+              ]
+            },
+            "description": "Delete an existing account with a wrong password\n\nExpected: HTTP status 404 and body responseCode 404; the account is NOT deleted (a login with the right password still works)\nBasis: Best practice",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{acctEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Wrong@12345",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-028 | PUT /api/updateAccount - Update an account that does not exist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-028 | PUT /api/updateAccount | Update an account that does not exist",
+                  "const TC = \"TC-028\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 404`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: HTTP status is 404`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([404]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/updateAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "updateAccount"
+              ]
+            },
+            "description": "Update an account that does not exist\n\nExpected: HTTP status 404 and body responseCode 404; account-not-found message\nBasis: Best practice",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "QA Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "qa.nobody@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "Wrong@12345",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "January",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Test Co",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "1 Test Street",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Suite 2",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Canada",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "12345",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Test State",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Test City",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "0123456789",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-029 | POST /api/createAccount - Register with missing parameters (only name and email)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Unique throw-away data for this test",
+                  "const stamp = Date.now() + '' + Math.floor(Math.random() * 1000);",
+                  "const email = `qa.${stamp}@example.com`;",
+                  "pm.variables.set('acctEmail', email);",
+                  "pm.variables.set('acctEmailUpper', email.toUpperCase());",
+                  "pm.variables.set('acctPassword', 'Test@12345');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-029 | POST /api/createAccount | Register with missing parameters (only name and email)",
+                  "const TC = \"TC-029\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 400`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: HTTP status is 400`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "",
+                  "// cleanup: remove the throw-away account (not part of the checks)",
+                  "pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/deleteAccount'), method: 'DELETE', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: 'email', value: pm.variables.get(\"acctEmail\")}, {key: 'password', value: pm.variables.get('acctPassword')}] } }, () => {});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ]
+            },
+            "description": "Register with missing parameters (only name and email)\n\nExpected: HTTP status 400 and body responseCode 400; parameter-missing message; no account is created\nBasis: Best practice",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "QA Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{acctEmail}}",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-030 | POST /api/createAccount - Register with an email that is already registered",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Unique throw-away data for this test",
+                  "const stamp = Date.now() + '' + Math.floor(Math.random() * 1000);",
+                  "const email = `qa.${stamp}@example.com`;",
+                  "pm.variables.set('acctEmail', email);",
+                  "pm.variables.set('acctEmailUpper', email.toUpperCase());",
+                  "pm.variables.set('acctPassword', 'Test@12345');",
+                  "// Setup: register the account this test needs",
+                  "pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/createAccount'), method: 'POST', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: \"name\", value: \"QA Tester\"}, {key: 'email', value: email}, {key: 'password', value: \"Test@12345\"}, {key: \"title\", value: \"Mr\"}, {key: \"birth_date\", value: \"1\"}, {key: \"birth_month\", value: \"January\"}, {key: \"birth_year\", value: \"1995\"}, {key: \"firstname\", value: \"QA\"}, {key: \"lastname\", value: \"Tester\"}, {key: \"company\", value: \"Test Co\"}, {key: \"address1\", value: \"1 Test Street\"}, {key: \"address2\", value: \"Suite 2\"}, {key: \"country\", value: \"Canada\"}, {key: \"zipcode\", value: \"12345\"}, {key: \"state\", value: \"Test State\"}, {key: \"city\", value: \"Test City\"}, {key: \"mobile_number\", value: \"0123456789\"}] } }, () => {});"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-030 | POST /api/createAccount | Register with an email that is already registered",
+                  "const TC = \"TC-030\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 400`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: HTTP status is 400`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "",
+                  "// cleanup: remove the throw-away account (not part of the checks)",
+                  "pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/deleteAccount'), method: 'DELETE', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: 'email', value: pm.variables.get(\"acctEmail\")}, {key: 'password', value: pm.variables.get('acctPassword')}] } }, () => {});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ]
+            },
+            "description": "Register with an email that is already registered\n\nExpected: HTTP status 400 and body responseCode 400; email-already-exists message; no duplicate account\nBasis: Best practice",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "QA Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "{{acctEmail}}",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{acctPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "January",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Test Co",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "1 Test Street",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Suite 2",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Canada",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "12345",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Test State",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Test City",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "0123456789",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC-031 | POST /api/createAccount - Register with an invalid email format (not-an-email)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Unique throw-away data for this test",
+                  "const stamp = Date.now() + '' + Math.floor(Math.random() * 1000);",
+                  "const email = `qa.${stamp}@example.com`;",
+                  "pm.variables.set('acctEmail', email);",
+                  "pm.variables.set('acctEmailUpper', email.toUpperCase());",
+                  "pm.variables.set('acctPassword', 'Test@12345');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// TC-031 | POST /api/createAccount | Register with an invalid email format (not-an-email)",
+                  "const TC = \"TC-031\";",
+                  "const res = pm.response;",
+                  "// the API serves JSON with Content-Type text/html, so parse the text ourselves",
+                  "let json; try { json = JSON.parse(res.text()); } catch (e) { json = undefined; }",
+                  "",
+                  "pm.test(`${TC}: body responseCode is 400`, () => { pm.expect(json, 'body is not valid JSON').to.be.an('object'); pm.expect(json.responseCode, `actual body responseCode: ${json.responseCode} (HTTP status ${res.code})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: HTTP status is 400`, () => { pm.expect(res.code, `actual HTTP status: ${res.code} (body responseCode: ${json && json.responseCode})`).to.be.oneOf([400]); });",
+                  "pm.test(`${TC}: response time < 3000 ms`, () => { pm.expect(res.responseTime).to.be.below(3000); });",
+                  "",
+                  "// cleanup: remove the throw-away account (not part of the checks)",
+                  "pm.sendRequest({ url: pm.variables.replaceIn('{{baseUrl}}/api/deleteAccount'), method: 'DELETE', header: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: { mode: 'urlencoded', urlencoded: [{key: 'email', value: \"not-an-email\"}, {key: 'password', value: pm.variables.get('acctPassword')}] } }, () => {});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/createAccount",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "createAccount"
+              ]
+            },
+            "description": "Register with an invalid email format (not-an-email)\n\nExpected: HTTP status 400 and body responseCode 400; invalid-email message; no account is created\nBasis: Best practice",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "name",
+                  "value": "QA Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "not-an-email",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "{{acctPassword}}",
+                  "type": "text"
+                },
+                {
+                  "key": "title",
+                  "value": "Mr",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_date",
+                  "value": "1",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_month",
+                  "value": "January",
+                  "type": "text"
+                },
+                {
+                  "key": "birth_year",
+                  "value": "1995",
+                  "type": "text"
+                },
+                {
+                  "key": "firstname",
+                  "value": "QA",
+                  "type": "text"
+                },
+                {
+                  "key": "lastname",
+                  "value": "Tester",
+                  "type": "text"
+                },
+                {
+                  "key": "company",
+                  "value": "Test Co",
+                  "type": "text"
+                },
+                {
+                  "key": "address1",
+                  "value": "1 Test Street",
+                  "type": "text"
+                },
+                {
+                  "key": "address2",
+                  "value": "Suite 2",
+                  "type": "text"
+                },
+                {
+                  "key": "country",
+                  "value": "Canada",
+                  "type": "text"
+                },
+                {
+                  "key": "zipcode",
+                  "value": "12345",
+                  "type": "text"
+                },
+                {
+                  "key": "state",
+                  "value": "Test State",
+                  "type": "text"
+                },
+                {
+                  "key": "city",
+                  "value": "Test City",
+                  "type": "text"
+                },
+                {
+                  "key": "mobile_number",
+                  "value": "0123456789",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://automationexercise.com",
+      "type": "string"
+    }
+  ]
+}
