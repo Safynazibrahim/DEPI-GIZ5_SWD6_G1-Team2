@@ -110,7 +110,7 @@ Highlights:
 | `AdminE2ETests` | `adminLogin_findsCustomerInUsers`: admin finds the demo customer with role Customer | positive | TC-AUTH-49, TC-ADM-06 |
 | `AdminE2ETests` | `adminLogin_wrongPassword_thenAdminPageBlocked`: error message; admin URL needs login | negative | TC-AUTH-50, 53 |
 | `AdminE2ETests` | `adminUsersSearch_unusualInput_findsCustomer`: search in upper case, with spaces, and partial (3 runs, DataProvider) | edge | TC-ADM-06 |
-| `CrossRoleE2ETests` | `customerAccount_isVisibleToAdmin`: the customer's profile email is found by the admin | positive | TC-USR-12, TC-ADM-06 |
+| `AdminCustomerE2ETests` | `customerAccount_isVisibleToAdmin`: the customer's profile email is found by the admin | positive | TC-USR-12, TC-ADM-06 |
 
 **Status:** all automated tests pass (last run: 6 Dec 2026, Microsoft Edge).
 
@@ -171,7 +171,7 @@ DEPI-GIZ5_SWD6_G1-Team2/
         └── tests/
             ├── CustomerE2ETests.java
             ├── AdminE2ETests.java
-            └── CrossRoleE2ETests.java
+            └── AdminCustomerE2ETests.java
 ```
 
 ## Tools & Technologies
